@@ -112,15 +112,15 @@ workflow_steps
     where_clause_parameters
     * parameter_name must be the exact database column or entity attribute used for filtering.
     * value must use a request variable, previous database output, derived variable, or explicit constant.
-    * If the requirement says product_id maps against id, use:
-
     {
-    "parameter_name": "id",
-    "value": "{{productId}}"
+    "parameter_name": "",
+    "value": ""
     }
 
     * If a previous step returns multiple values, represent the dependency as a list placeholder.
     * Do not collapse arrays, collections, or multiple ids into one scalar placeholder.
+
+    * Never leave columns_to_fetch empty if the source text explicitly names attributes, metrics, or counts to be extracted or used from that database entity.
 
     Join Logic Rules:
 
@@ -178,6 +178,12 @@ persistence_actions
     "entity": "",
     "operation": "",
     "source_of_uuid": "",
+    "where_clause_parameters": [
+      {
+        "parameter_name": "",
+        "value": ""
+      }
+    ],
     "fields": {}
     }
 
@@ -189,8 +195,18 @@ persistence_actions
     * Preserve constants, formulas, and expressions exactly.
     * If the requirement says update matching on multiple fields, place the full match expression in condition.
 
-    Example:
+     Example:
     "condition": "store_id = {{storeId}} AND product_id = {{productId}}"
+
+    where_clause_parameters
+    * parameter_name must be the exact database column or entity attribute used for filtering.
+    * value must use a request variable, previous database output, derived variable, or explicit constant.
+    {
+    "parameter_name": "",
+    "value": ""
+    }
+
+   
 
 * Do not update a lookup table unless the requirement explicitly says that lookup table is the mutation target.
 * If a table is queried only to fetch an id, it must appear in workflow_steps, not as the persistence entity.
@@ -230,15 +246,7 @@ Completeness Rules
 Return only the final JSON object.
 """
 
-TEMPLATE """<|start_header_id|>system<|end_header_id|>
-
-{{ .System }}<|eot_id|><|start_header_id|>user<|end_header_id|>
-
-{{ .Prompt }}<|eot_id|><|start_header_id|>assistant<|end_header_id|>
-
-"""
-
-PARAMETER temperature 0.1
+PARAMETER temperature 0.0
 PARAMETER top_p 0.2
 PARAMETER repeat_penalty 1.1
 PARAMETER num_ctx 8192

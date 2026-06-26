@@ -53,6 +53,12 @@
       "entity": "",
       "operation": "",
       "source_of_uuid": "",
+       "where_clause_parameters": [
+        {
+          "parameter_name": "",
+          "value": ""
+        }
+       ],
       "fields": {
         "calculated_risk_fee_premium": ""
       }

@@ -19,7 +19,7 @@ if (-not (Test-OllamaInstalled)) {
 }
 
 $BaseModel = "qwen2.5-coder:7b"
-$LocalModel = "my-coder-trial-pc"
+$LocalModel = "my-coder-abc-2"
 $ModelFile = Join-Path $PSScriptRoot "Modelfile"
 
 if (-not (Test-Path $ModelFile)) {
