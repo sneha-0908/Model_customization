@@ -26,7 +26,7 @@
         {
           "join_type": "",
           "join_entity": "",
-          "on_criteria": ""
+          "on_condition": ""
         }
       ],
       "evaluation_rules": {
@@ -57,69 +57,5 @@
         "calculated_risk_fee_premium": ""
       }
     }
-  ],
-  "test_specification_matrix": {
-    "scenarios": [
-      {
-        "scenario_id": "",
-        "description": "",
-        "PRE_EXECUTION": {
-          "given_request_payload": {
-            "checkout_session_id": "",
-            "requested_installments": 0,
-            "order_total_amount": 0
-          },
-          "database_stubs": [
-            {
-              "target_entity": "",
-              "query_filters": {
-                "checkout_session_id": "",
-                "consumer_credit_id": ""
-              },
-              "operators": {
-                "checkout_session_id": "",
-                "consumer_credit_id": ""
-              },
-              "mocked_return_data": {
-                "consumer_credit_id": "",
-                "merchant_industry_code": "",
-                "internal_delinquency_probability": 0,
-                "prime_base_rate": 0
-              }
-            }
-          ]
-        },
-        "MID_EXECUTION": {
-          "expected_runtime_variables": {
-            "internal_delinquency_probability": 0
-          },
-          "intercept_service_calls": [
-            {
-              "service_name": "",
-              "expected_sent_parameters": {
-                "review_subject_uuid": ""
-              }
-            }
-          ]
-        },
-        "POST_EXECUTION": {
-          "database_verifications": [
-            {
-              "target_entity": "",
-              "query_filters": {
-                "checkout_session_id": ""
-              },
-              "expected_final_state": {
-                "calculated_risk_fee_premium": 0
-              }
-            }
-          ],
-          "final_response_assertion": {
-            "execution_status": "",
-            "error_thrown": null
-          }
-        }
-      }
-    ]
-  }
+  ]
 }
